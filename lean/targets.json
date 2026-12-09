@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-050727-1519-CiglerConj8EvenPenultimateResidue",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 3$, does there exist a polynomial $p_k\\in\\mathbb{Q}[X]$ such that\n\n$$\np_k(n)=(-1)^{n\\binom{k}{2}+\\binom{k+2}{2}} D_{2k,0}(kn+k-1)\n$$\n\nfor every integer $n\\ge 0$, with exact degree $3(k-2)$ and leading coefficient\n\n$$\n-\\frac{B_{2k-4}}{(2k-4)!}(2k)^{2k-4}.\n$$",
+          "title": "Cigler’s Conjecture 8 on the degree and Bernoulli leading coefficient for residue k − 1",
+          "value": "The formula specifies the exponent and the signed leading constant governing the growth of the unshifted Hankel determinants along sizes congruent to k − 1 modulo k."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 3$，是否存在多项式 $p_k\\in\\mathbb{Q}[X]$，使所有整数 $n\\ge 0$ 都满足\n\n$$\np_k(n)=(-1)^{n\\binom{k}{2}+\\binom{k+2}{2}} D_{2k,0}(kn+k-1),\n$$\n\n且该多项式的精确次数为 $3(k-2)$，首项系数为\n\n$$\n-\\frac{B_{2k-4}}{(2k-4)!}(2k)^{2k-4}\\,?\n$$",
+          "title": "Cigler 猜想 8 中余数为 k − 1 时的精确次数与伯努利首项系数",
+          "value": "该公式给出无移位汉克尔行列式在阶数模 k 余 k − 1 时，经符号校正后的多项式增长次数及带符号的首项系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "§2.1, Conjecture 8, equations (23) and (24), p. 6. Definitions in §1, equations (1) and (2), p. 1.",
+        "path": "README.md",
+        "prior_credit": "Johann Cigler proposed the Bernoulli leading coefficient for the sign-normalized residue k − 1. His Conjecture 6 attributes the earlier degree prediction to Ying Wang and Guoce Xin’s Conjecture 10. The reflected degree formula at j = 2 predicts 3(k − 2) for this residue. Cigler gives the k = 3 case in equation (20).",
+        "revision": "9ed34cbd81f11ae2d2d7d58bfc3a7fd4c4767422",
+        "sha256": "a3b26ec1785efccc54856648d70d4a3d94575eb9fa9aee861a4ff0f967e1d599"
+      },
+      "state": "preparing",
+      "target_digest": "2c4b1faa8c155fdc7df4dbc997d2dc1b497c9b98bbbe314fce656736b81a60fc"
+    }
+  }
 }
