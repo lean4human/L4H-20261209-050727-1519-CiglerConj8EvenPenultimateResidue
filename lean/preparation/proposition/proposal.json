@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "C_{r,j}=\\frac{r}{2j+r}\\binom{2j+r}{j}.",
+      "id": "catalan-coefficients",
+      "lean_fragment": "(r : ℚ) / ((2 * j + r : ℕ) : ℚ) * ((2 * j + r).choose j : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{r,0}(N)=\\det\\bigl(C_{r,i+j}\\bigr)_{0\\le i,j<N},\\qquad D_{r,0}(0)=1.",
+      "id": "unshifted-hankel",
+      "lean_fragment": "(Matrix.of fun i j : Fin N =>\n    CiglerConj8PenultimateResidue.catalanPowerCoeff r (i.val + j.val)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 3$, does there exist a polynomial $p_k\\in\\mathbb{Q}[X]$ such that\n\n$$\np_k(n)=(-1)^{n\\binom{k}{2}+\\binom{k+2}{2}} D_{2k,0}(kn+k-1)\n$$\n\nfor every integer $n\\ge 0$",
+      "id": "residue-evaluation",
+      "lean_fragment": "∀ k : ℕ, 3 ≤ k → ∃ p : Polynomial ℚ,\n    (∀ n : ℕ, p.eval (n : ℚ) =\n      (-1 : ℚ) ^ (n * k.choose 2 + (k + 2).choose 2) *\n        CiglerConj8PenultimateResidue.hankel (2 * k) (k * n + (k - 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with exact degree $3(k-2)$ and leading coefficient",
+      "id": "exact-degree",
+      "lean_fragment": "p.degree = ((3 * (k - 2) : ℕ) : WithBot ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "-\\frac{B_{2k-4}}{(2k-4)!}(2k)^{2k-4}.",
+      "id": "bernoulli-leading-coefficient",
+      "lean_fragment": "p.leadingCoeff = -(bernoulli (2 * k - 4) / ((2 * k - 4).factorial : ℚ)) *\n      (2 * (k : ℚ)) ^ (2 * k - 4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ed34cbd81f11ae2d2d7d58bfc3a7fd4c4767422",
+  "reading": {
+    "en": {
+      "contribution": "The question asks for a polynomial in n for the sign-normalized sizes kn + k − 1 and specifies its exact degree and leading coefficient for every k ≥ 3.",
+      "credit": "Johann Cigler posed the statement in Conjecture 8 of arXiv:2308.07642v2 (2023), p. 6, equations (23) and (24). He credits Ying Wang and Guoce Xin's Conjecture 10 for the underlying degree prediction through equation (19), and gives the k = 3 polynomial in equation (20).",
+      "motivation": "The unshifted Hankel determinants of even Catalan convolution powers can be studied along each residue class of the matrix size. Cigler uses the first terms of the expansion of x cot x to identify a candidate formula for the leading coefficient.",
+      "statement": "For every integer $k\\ge 3$, does there exist a polynomial $p_k\\in\\mathbb{Q}[X]$ such that\n\n$$\np_k(n)=(-1)^{n\\binom{k}{2}+\\binom{k+2}{2}} D_{2k,0}(kn+k-1)\n$$\n\nfor every integer $n\\ge 0$, with exact degree $3(k-2)$ and leading coefficient\n\n$$\n-\\frac{B_{2k-4}}{(2k-4)!}(2k)^{2k-4}.\n$$",
+      "title": "Cigler’s Conjecture 8 on the degree and Bernoulli leading coefficient for residue k − 1"
+    },
+    "zh": {
+      "contribution": "本题对每个 k ≥ 3 考察阶数 kn + k − 1 处经符号校正的行列式，要求它在全部非负整数 n 上由同一个多项式给出，并指定精确次数和首项系数。",
+      "credit": "Johann Cigler 在 arXiv:2308.07642v2（2023）第 6 页猜想 8 的式（23）和（24）提出本题。他在式（19）将先前的次数预言归于 Ying Wang 和 Guoce Xin 的猜想 10，并在式（20）给出 k = 3 的多项式。",
+      "motivation": "按矩阵阶数的剩余类考察卡塔兰数偶数卷积幂的无移位汉克尔行列式。Cigler 从 x cot x 的展开中得到首项系数的候选公式。",
+      "statement": "对每个整数 $k\\ge 3$，是否存在多项式 $p_k\\in\\mathbb{Q}[X]$，使所有整数 $n\\ge 0$ 都满足\n\n$$\np_k(n)=(-1)^{n\\binom{k}{2}+\\binom{k+2}{2}} D_{2k,0}(kn+k-1),\n$$\n\n且该多项式的精确次数为 $3(k-2)$，首项系数为\n\n$$\n-\\frac{B_{2k-4}}{(2k-4)!}(2k)^{2k-4}\\,?\n$$",
+      "title": "Cigler 猜想 8 中余数为 k − 1 时的精确次数与伯努利首项系数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-050727-1519-CiglerConj8EvenPenultimateResidue",
+  "review_scope": {
+    "boundary_cases": "At k = 3 the two residues agree and the added sign exponent is even. Equation (20) gives degree three and leading coefficient −3. At n = 0 the sequence starts at size k − 1. The auxiliary determinant has value one at size zero.",
+    "correspondence": {
+      "conclusion": "For each k, a single polynomial agrees with the signed sequence at all n, has degree 3(k − 2), and has the leading coefficient in equation (24).",
+      "correspondence": "Natural-number subtraction respects the paper's integer expressions on these ranges. The interpolation argument over the rational sample points justifies using Polynomial ℚ. The target includes the full sign normalization of equation (23).",
+      "definitions": "The Catalan convolution coefficient is the rational binomial expression of equation (1). A Fin N-indexed matrix encodes the determinant of equation (2) at shift zero. The source and Mathlib use the same even Bernoulli numbers.",
+      "hypotheses": "k ranges over integers at least three and n over nonnegative integers. In the target, r = 2k and every coefficient index is nonnegative.",
+      "reviewer": "site-review-4TDaVgdAE1GnBnQuEc3qpLYxgC_OIXuB4a3uT_UPZpY",
+      "scope": "This target is the residue k − 1 branch of Conjecture 8 at shift zero. The residue 2 branch in equation (22) has a separate target. Conjecture 4's more general polynomiality and Conjecture 6's degree prediction do not specify the Bernoulli leading coefficient.",
+      "source_statement": "Johann Cigler, arXiv:2308.07642v2 (2023), §2.1, Conjecture 8, p. 6, equations (23) and (24). The definitions are in §1, p. 1, equations (1) and (2)."
+    },
+    "dependencies": "The frozen file compiles with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Its definitions use rational arithmetic, Nat.choose, Matrix.det, Mathlib polynomials, and the even Bernoulli numbers.",
+    "domains": "The input sequence is indexed by natural n. Rational values come from equation (1) and the determinant. If a polynomial is taken over ℝ or ℂ, its degree and rational values at 0, …, 3(k − 2) determine its coefficients over ℚ.",
+    "nonvacuity": "The hypotheses admit k = 3 and n = 0 and impose no upper cutoff. Polynomial.degree is a finite degree and forces p to be nonzero.",
+    "preparer": "site-publication-9ed34cbd81f11ae2d2d7d58bfc3a7fd4c4767422",
+    "reviewer": "site-review-4TDaVgdAE1GnBnQuEc3qpLYxgC_OIXuB4a3uT_UPZpY",
+    "source_sha256": "a3b26ec1785efccc54856648d70d4a3d94575eb9fa9aee861a4ff0f967e1d599",
+    "target_digest": "2c4b1faa8c155fdc7df4dbc997d2dc1b497c9b98bbbe314fce656736b81a60fc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "§2.1, Conjecture 8, equations (23) and (24), p. 6. Definitions in §1, equations (1) and (2), p. 1.",
+    "path": "README.md",
+    "prior_credit": "Johann Cigler proposed the Bernoulli leading coefficient for the sign-normalized residue k − 1. His Conjecture 6 attributes the earlier degree prediction to Ying Wang and Guoce Xin’s Conjecture 10. The reflected degree formula at j = 2 predicts 3(k − 2) for this residue. Cigler gives the k = 3 case in equation (20).",
+    "revision": "9ed34cbd81f11ae2d2d7d58bfc3a7fd4c4767422",
+    "sha256": "a3b26ec1785efccc54856648d70d4a3d94575eb9fa9aee861a4ff0f967e1d599"
+  },
+  "source_digest": "a3b26ec1785efccc54856648d70d4a3d94575eb9fa9aee861a4ff0f967e1d599",
+  "sources": {
+    "README.md": {
+      "sha256": "a3b26ec1785efccc54856648d70d4a3d94575eb9fa9aee861a4ff0f967e1d599"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Degree.Defs\nimport Mathlib.Algebra.Polynomial.Eval.Defs\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.NumberTheory.Bernoulli\n\n/-- The coefficient of index `j` in the `r`-th Catalan convolution power, by (1). -/\ndef CiglerConj8PenultimateResidue.catalanPowerCoeff (r j : ℕ) : ℚ :=\n  (r : ℚ) / ((2 * j + r : ℕ) : ℚ) * ((2 * j + r).choose j : ℚ)\n\n/-- The Hankel determinant `D_{r,0}(N)` of equation (2), with zero shift. -/\nnoncomputable def CiglerConj8PenultimateResidue.hankel (r N : ℕ) : ℚ :=\n  (Matrix.of fun i j : Fin N =>\n    CiglerConj8PenultimateResidue.catalanPowerCoeff r (i.val + j.val)).det\n\n/-- Cigler's Conjecture 8 for residue `k - 1`, equations (23) and (24). -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 3 ≤ k → ∃ p : Polynomial ℚ,\n    (∀ n : ℕ, p.eval (n : ℚ) =\n      (-1 : ℚ) ^ (n * k.choose 2 + (k + 2).choose 2) *\n        CiglerConj8PenultimateResidue.hankel (2 * k) (k * n + (k - 1))) ∧\n    p.degree = ((3 * (k - 2) : ℕ) : WithBot ℕ) ∧\n    p.leadingCoeff = -(bernoulli (2 * k - 4) / ((2 * k - 4).factorial : ℚ)) *\n      (2 * (k : ℚ)) ^ (2 * k - 4)\n",
+    "state": "preparing",
+    "target_digest": "2c4b1faa8c155fdc7df4dbc997d2dc1b497c9b98bbbe314fce656736b81a60fc"
+  },
+  "target_id": "proposition"
+}
