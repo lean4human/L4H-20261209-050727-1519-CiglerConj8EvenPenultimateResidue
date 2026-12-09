@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the denominator is r and the coefficient equals one.",
+      "clause": "catalan-coefficients",
+      "conclusion": "The matrix entry is the r-th Catalan convolution coefficient of equation (1).",
+      "definitions": "The binomial and its arguments are natural numbers. The ratio and product are evaluated in ℚ.",
+      "dependencies": "Nat.choose and rational arithmetic compute the right side of the printed identity.",
+      "hypotheses": "Every use in the claim has r = 2k ≥ 6 and j = i.val + j.val ≥ 0.",
+      "nonvacuity": "The input range includes r = 6 and index zero. The denominator is positive on the asserted range.",
+      "quantifiers": "The definition covers the source's integer r ≥ 1 and j ≥ 0 on every use in the target.",
+      "scope_and_credit": "Equation (1), p. 1 of Cigler's arXiv:2308.07642v2, gives this coefficient. Its extension to negative indices is unnecessary at shift zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N = 0, the unique permutation of Fin 0 contributes the empty product one. At k = 3 and n = 0 the target uses size two.",
+      "clause": "unshifted-hankel",
+      "conclusion": "The result is D_{r,0}(N) from equation (2).",
+      "definitions": "Matrix.of forms a square matrix using i.val + j.val. Matrix.det computes its determinant.",
+      "dependencies": "Mathlib Matrix.det and the coefficient in equation (1).",
+      "hypotheses": "The determinant has shift zero. In the claim N = kn + k − 1 ≥ 2.",
+      "nonvacuity": "Both empty and positive sizes are defined. The statement includes actual matrices, starting with order 6 and size 2.",
+      "quantifiers": "The helper uses r and N in ℕ and two indices in Fin N. All positive r and nonnegative N required by the definition are available.",
+      "scope_and_credit": "Cigler's equation (2), p. 1, gives the Hankel definition and the empty-determinant convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 3, the residue is 2 and the added exponent is 10. Equation (20) gives the resulting polynomial. At n = 0 the target includes the determinant of size k − 1.",
+      "clause": "residue-evaluation",
+      "conclusion": "The polynomial interpolates the sequence in equation (23) for its entire index range.",
+      "definitions": "p.eval evaluates at the rational image of n. The normalized determinant uses both terms of the printed sign exponent.",
+      "dependencies": "Equations (1), (2), (16), and (23), Nat.choose, and Polynomial.eval.",
+      "hypotheses": "k ≥ 3 ensures k − 1 is the intended residue and the subtractions in the target are exact.",
+      "nonvacuity": "The range includes all k from 3 and all n from 0. A degree d polynomial over ℝ or ℂ with the required rational values is rational by interpolation on 0 through d.",
+      "quantifiers": "For each k ≥ 3 there is a single polynomial whose evaluation agrees for all n ≥ 0.",
+      "scope_and_credit": "This is Johann Cigler's second sequence in Conjecture 8. Equation (22) specifies residue 2 and uses only the first sign-exponent term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 3 the degree is three, as in equation (20).",
+      "clause": "exact-degree",
+      "conclusion": "The equation gives exact degree 3(k − 2).",
+      "definitions": "Polynomial.degree takes values in WithBot ℕ, with bottom for the zero polynomial.",
+      "dependencies": "Mathlib Polynomial.degree and the degree statement in Conjecture 8.",
+      "hypotheses": "k ≥ 3 ensures k − 2 ≥ 1.",
+      "nonvacuity": "The right side is a finite degree for every admissible k and excludes the zero polynomial.",
+      "quantifiers": "This equality holds for the same polynomial p chosen for each k ≥ 3.",
+      "scope_and_credit": "Cigler attributes the earlier degree prediction to Ying Wang and Guoce Xin's Conjecture 10. Taking j = 2 and reflecting j to k + 1 − j in Cigler's equation (19) gives the degree for residue k − 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 3 the coefficient is −(1/6)·6²/2! = −3, as in equation (20).",
+      "clause": "bernoulli-leading-coefficient",
+      "conclusion": "The leading coefficient is exactly the signed expression in equation (24).",
+      "definitions": "Mathlib bernoulli gives the usual rational Bernoulli numbers at even indices. The natural factorial is cast to ℚ and the exponent is natural.",
+      "dependencies": "Mathlib bernoulli and Polynomial.leadingCoeff, and Cigler's even Bernoulli convention on p. 6.",
+      "hypotheses": "k ≥ 3 makes 2k − 4 an even integer at least two, and its factorial is positive.",
+      "nonvacuity": "The formula has a defined rational value at every required k, and the nonzero polynomial has a leading coefficient.",
+      "quantifiers": "The condition holds on the same p for each k ≥ 3.",
+      "scope_and_credit": "Johann Cigler supplies the explicit Bernoulli leading coefficient in Conjecture 8. This review covers it for the sequence in equation (23).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f425d5513460de76ff5d61b0a99a48042682107dac38b583ecf316554e2d3f72",
+  "repository": "lean4human/L4H-20261209-050727-1519-CiglerConj8EvenPenultimateResidue",
+  "reviewer_operation": "site-review-4TDaVgdAE1GnBnQuEc3qpLYxgC_OIXuB4a3uT_UPZpY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript specifies residue k − 1 and gives both the exact degree and exact leading coefficient for this branch of Conjecture 8. Its definitions and quantifiers agree with equations (1), (2), (16), (23), and (24) in the pinned preprint. Equation (22) is the other independently recorded branch. The checked k = 3 example supports the normalization and establishes only that case.",
+  "source_digest": "a3b26ec1785efccc54856648d70d4a3d94575eb9fa9aee861a4ff0f967e1d599",
+  "target_id": "proposition"
+}
