@@ -24,6 +24,30 @@
           "value": "该公式给出无移位汉克尔行列式在阶数模 k 余 k − 1 时，经符号校正后的多项式增长次数及带符号的首项系数。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = 3 the two residues agree and the added sign exponent is even. Equation (20) gives degree three and leading coefficient −3. At n = 0 the sequence starts at size k − 1. The auxiliary determinant has value one at size zero.",
+        "correspondence": {
+          "conclusion": "For each k, a single polynomial agrees with the signed sequence at all n, has degree 3(k − 2), and has the leading coefficient in equation (24).",
+          "correspondence": "Natural-number subtraction respects the paper's integer expressions on these ranges. The interpolation argument over the rational sample points justifies using Polynomial ℚ. The target includes the full sign normalization of equation (23).",
+          "definitions": "The Catalan convolution coefficient is the rational binomial expression of equation (1). A Fin N-indexed matrix encodes the determinant of equation (2) at shift zero. The source and Mathlib use the same even Bernoulli numbers.",
+          "hypotheses": "k ranges over integers at least three and n over nonnegative integers. In the target, r = 2k and every coefficient index is nonnegative.",
+          "reviewer": "site-review-4TDaVgdAE1GnBnQuEc3qpLYxgC_OIXuB4a3uT_UPZpY",
+          "scope": "This target is the residue k − 1 branch of Conjecture 8 at shift zero. The residue 2 branch in equation (22) has a separate target. Conjecture 4's more general polynomiality and Conjecture 6's degree prediction do not specify the Bernoulli leading coefficient.",
+          "source_statement": "Johann Cigler, arXiv:2308.07642v2 (2023), §2.1, Conjecture 8, p. 6, equations (23) and (24). The definitions are in §1, p. 1, equations (1) and (2)."
+        },
+        "dependencies": "The frozen file compiles with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Its definitions use rational arithmetic, Nat.choose, Matrix.det, Mathlib polynomials, and the even Bernoulli numbers.",
+        "domains": "The input sequence is indexed by natural n. Rational values come from equation (1) and the determinant. If a polynomial is taken over ℝ or ℂ, its degree and rational values at 0, …, 3(k − 2) determine its coefficients over ℚ.",
+        "evidence": {
+          "audit_sha256": "76d0da9acff15b305869043278f5b960dbc6f5c22bda8ee2476ab91c5e292d4f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f425d5513460de76ff5d61b0a99a48042682107dac38b583ecf316554e2d3f72"
+        },
+        "nonvacuity": "The hypotheses admit k = 3 and n = 0 and impose no upper cutoff. Polynomial.degree is a finite degree and forces p to be nonzero.",
+        "preparer": "site-publication-9ed34cbd81f11ae2d2d7d58bfc3a7fd4c4767422",
+        "reviewer": "site-review-4TDaVgdAE1GnBnQuEc3qpLYxgC_OIXuB4a3uT_UPZpY",
+        "source_sha256": "a3b26ec1785efccc54856648d70d4a3d94575eb9fa9aee861a4ff0f967e1d599",
+        "target_digest": "2c4b1faa8c155fdc7df4dbc997d2dc1b497c9b98bbbe314fce656736b81a60fc"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "9ed34cbd81f11ae2d2d7d58bfc3a7fd4c4767422",
         "sha256": "a3b26ec1785efccc54856648d70d4a3d94575eb9fa9aee861a4ff0f967e1d599"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2c4b1faa8c155fdc7df4dbc997d2dc1b497c9b98bbbe314fce656736b81a60fc"
     }
   }
